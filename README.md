@@ -59,7 +59,7 @@ node install.mjs
 
 ## 工作方式
 
-整个插件是**纯浏览器侧**的：`lib/index.js` 只是一个空壳，作用是让这个包在 profile 的启动图里占一个位子（`cordis.patch.yml` 里那一行 `insert`）。真正的行为都在 `lib/client.js`，由 `package.json` 的 `dsh.client` 字段交给 `dsh-client-modules` 注入页面。
+整个插件是**纯浏览器侧**的：`lib/index.js` 的作用是让这个包在 profile 的启动图里占位。具体的实现在 `lib/client.js`，由 `package.json` 的 `dsh.client` 字段交给 `dsh-client-modules` 注入页面。
 
 它往两个 slot 注册东西：
 
