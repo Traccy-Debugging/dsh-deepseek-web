@@ -1,0 +1,11 @@
+# dsh-deepseek-web bundle patch
+#
+# A bundle package ships this patch. The profile boot applies it as one layer,
+# and the `insert` row mounts the host half (lib/index.js). The host half is a
+# no-op: every behaviour lives in lib/client.js, which `dsh.client` in
+# package.json makes `dsh-client-modules` serve to the page.
+#
+# The row id is stable on purpose: profile patches can target it by id.
+- insert:
+    - id: deepseek-web
+      name: 'dsh-deepseek-web'

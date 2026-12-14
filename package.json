@@ -1,0 +1,82 @@
+{
+  "name": "dsh-deepseek-web",
+  "version": "0.1.0",
+  "description": "DeepSeek Web inside DSH: one row in the left sidebar opens chat.deepseek.com in the session's right sidebar. 在 DSH 侧边栏里直接用 DeepSeek 网页版。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "deepseek",
+    "sidebar",
+    "webview"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "install.mjs",
+    "lib/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/smoke.mjs",
+    "check": "node --check lib/index.js && node --check lib/client.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ],
+      "platform": "web",
+      "immediately": true
+    },
+    "manifestVersion": 1
+  },
+  "icon": "./icon.svg",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Tracy-Coding",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tracy-Coding/dsh-deepseek-web.git"
+  },
+  "homepage": "https://github.com/Tracy-Coding/dsh-deepseek-web#readme",
+  "bugs": {
+    "url": "https://github.com/Tracy-Coding/dsh-deepseek-web/issues"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.5",
+    "@deepseek-ai/dsh-client-ui-layout": "^0.2.1-rc.1",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": "^0.2.1-rc.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-client-ui-layout": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar-right": {
+      "optional": true
+    }
+  }
+}
